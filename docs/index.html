@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>How soon is soon?</title>
+<meta name="description" content="Six promises. When will they really happen? A one-minute game for two.">
+<meta name="theme-color" content="#0a0a09">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How soon is soon?">
+<meta property="og:description" content="Six promises. When will they really happen?">
+<meta property="og:url" content="https://roman-oliinychenko.github.io/how-soon-is-soon/">
+<meta property="og:image" content="https://roman-oliinychenko.github.io/how-soon-is-soon/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<noscript><p class="plain">This game needs JavaScript.</p></noscript>
+
+<main id="play" hidden>
+  <header><p id="top"><b>How soon is soon?</b> <span id="intro">Six promises. When will they really happen?</span></p><p id="count"></p></header>
+  <div id="stage">
+    <div class="ghost" aria-hidden="true"><p class="scene" id="scene-max"></p><p class="say" id="say-max"></p><p class="ask" id="ask-max"></p></div>
+    <div id="promise"><p class="scene" id="scene"></p><h1 class="say" id="say" tabindex="-1" aria-describedby="count scene"><span class="sr" id="say-plain"></span><span id="say-now" aria-hidden="true"></span></h1><p class="ask" id="ask"></p></div>
+    <div id="reveal" aria-live="polite"></div>
+    <div class="ghost" id="reveal-max" aria-hidden="true"></div>
+  </div>
+  <div id="scale" role="slider" tabindex="0" aria-labelledby="ask" aria-valuemin="1"><svg id="set" aria-hidden="true"></svg></div>
+  <div id="ends" aria-hidden="true"><span></span><span></span></div>
+  <div id="lane"><p id="picked" aria-hidden="true"></p><div id="two" role="group" aria-labelledby="ask" hidden></div><svg id="set2" aria-hidden="true"></svg><p id="his" aria-hidden="true"></p></div>
+  <div class="row"><button id="back" class="quiet" type="button">Back</button><button id="next" type="button"></button></div>
+</main>
+
+<main id="end" hidden>
+  <header><p><b>How soon is soon?</b></p></header>
+  <div class="top"><h1 id="who" tabindex="-1"></h1><p id="order"></p>
+    <p id="biglabel">The biggest gap</p><p id="big"></p><p id="why"></p></div>
+  <svg id="hero" aria-hidden="true"></svg>
+  <ol id="rows"></ol>
+  <div id="share">
+    <h2 id="nudge">Now try it with someone who makes you wait.</h2>
+    <div id="form"><label for="name">Your first name (optional)</label><div class="row"><input id="name" maxlength="20" autocomplete="given-name" autocapitalize="words" spellcheck="false"><button id="copy" type="button"></button></div><p id="note" class="small"></p></div>
+    <p id="status" role="status"></p>
+    <textarea id="manual" rows="4" readonly hidden aria-label="Link to copy"></textarea>
+    <div class="row"><button id="again" class="quiet" type="button"></button><button id="save" class="quiet" type="button">Save the picture</button></div>
+    <p id="savenote" class="small">This picture shows your answers. Asking someone to play? Send only the link.</p>
+  </div>
+</main>
+
+<main id="broken" hidden><h1 tabindex="-1">This link is broken.</h1><p>Ask for a new one, or play with Roman.</p><button id="fresh" type="button">Play with Roman</button></main>
+
+<footer id="foot" hidden><p>Idea and words by <a href="https://github.com/roman-oliinychenko">Roman Oliinychenko</a>, built with Claude Code. Two pages gave me the idea: <a href="https://ismy.blue/">Is My Blue Your Blue?</a> by Patrick Mineault and <a href="https://probability.kucharski.io/">How likely is ‘likely’?</a> by Adam Kucharski. <a href="https://github.com/roman-oliinychenko/how-soon-is-soon">The code</a> is open.</p></footer>
+<script src="game.js"></script>
+<script src="dog.js"></script>
+<script src="scenes.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
